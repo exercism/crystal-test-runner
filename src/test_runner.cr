@@ -5,8 +5,10 @@ require "xml"
 
 module TestRunner
 
+  FEATURES = {"tests" => ["results_per_test", "task_ids"]}
+
   # The TestCase class is used to represent a single test case,
-  # following the version 3 of the exercisms test runner interface.
+  # following the exercisms test runner interface.
   #
   # The class is [json serializable](https://crystal-lang.org/api/JSON/Serializable.html), and can thereby have methods
   # to modify the state of the object.
@@ -45,14 +47,14 @@ module TestRunner
   end
 
   # The TestSuite class is used to represent a test suite,
-  # following the version 3 of the exercisms test runner interface.
+  # following the exercisms test runner interface.
   #
   # The class is [json serializable](https://crystal-lang.org/api/JSON/Serializable.html), and can thereby have methods
   # to modify the state of the object.
   # The class does not feature any other methods then json serialization.
   class TestSuite
     include JSON::Serializable
-    property version : Int32 = 3 # The version of the test runner interface
+    property features : Hash(String, Array(String)) = FEATURES # The features supported by this test runner
     property status : String
     property message : String?
     property tests : Array(TestCase)?
