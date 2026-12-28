@@ -1,5 +1,10 @@
 {
-  "version": 3,
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "status": "error",
   "message": "Showing last frame. Use --error-trace for full trace.\n\nIn spec/modified_test_spec.cr:25:5\n\n 25 | Bob.hey(\"Tom-ay-to, tom-aaaah-to.\").should eq \"Whatever.\"\n      ^--\nError: undefined constant Bob\n\nDid you mean 'Box'?\n"
 }
